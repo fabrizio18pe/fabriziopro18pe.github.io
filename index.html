@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Para ti</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #2b193d;
+            color: #f5f0ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            transition: background 0.7s ease, color 0.7s ease;
+        }
+
+        /* MODO OSCURO TOTAL AL TOCAR LOS TRES PUNTITOS */
+        body.modo-negro {
+            background: #08080a;
+            color: #f4f4f6;
+        }
+
+        body.modo-negro #contenido-principal {
+            display: none;
+        }
+
+        /* PANTALLA BLANCA SORPRESA INICIAL */
+        #pantalla-pregunta {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background: #ffffff;
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            z-index: 9999;
+        }
+
+        #pantalla-pregunta h2 {
+            font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+            font-weight: normal;
+            max-width: 500px;
+            margin: 0 0 24px;
+            line-height: 1.4;
+        }
+
+        .opciones-pregunta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .btn-opcion {
+            background: #f0f0f0;
+            color: #1a1a1a;
+            border: 1px solid #cccccc;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            flex: 1 1 130px;
+        }
+
+        .btn-opcion:hover,
+        .btn-opcion:active {
+            background: #e2e2e2;
+        }
+
+        /* PARTE 1: INICIO */
+        .inicio {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(1.65rem, 6vw, 2.2rem);
+            line-height: 1.3;
+            margin: 0 0 14px;
+            font-weight: normal;
+        }
+
+        h2 {
+            font-size: clamp(1.35rem, 5vw, 1.65rem);
+            line-height: 1.3;
+            margin: 0 0 18px;
+            font-weight: normal;
+        }
+
+        p {
+            font-size: clamp(0.95rem, 3.8vw, 1.02rem);
+            line-height: 1.7;
+            color: #d8c8f0;
+            margin: 0 0 20px;
+        }
+
+        .fila-musica {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn-musica {
+            background: #6b3fa0;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .btn-musica:hover,
+        .btn-musica:active {
+            background: #7e4cb8;
+        }
+
+        .gif-lado {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        a.bajar-link {
+            color: #c7a6f0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 8px 14px;
+        }
+
+        /* SECCIÓN DE LO QUE PIENSO: TEXTO AL MEDIO + 6 FOTOS A LOS COSTADOS + 3 GIFS */
+        .seccion-pensamientos {
+            padding: 56px 12px 80px;
+            max-width: 1180px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .layout-fotos-texto {
+            display: grid;
+            grid-template-columns: 200px minmax(280px, 600px) 200px;
+            gap: 28px;
+            justify-content: center;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        .columna-fotos {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .foto-costado {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .columna-centro {
+            text-align: center;
+            padding: 0 4px;
+        }
+
+        .gif-pequeno {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .fila-gifs-centro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 18px 0 10px;
+        }
+
+        .texto-pensamientos {
+            text-align: left;
+            color: #efe7fc;
+            font-size: clamp(0.95rem, 3.8vw, 1.02rem);
+            line-height: 1.75;
+            margin: 18px 0;
+        }
+
+        .texto-pensamientos p {
+            color: #efe7fc;
+            margin-bottom: 16px;
+        }
+
+        /* BOTÓN DE LOS TRES PUNTITOS */
+        .btn-puntitos {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 14px;
+            border-radius: 14px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            vertical-align: baseline;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-puntitos:hover,
+        .btn-puntitos:active {
+            background: rgba(255, 255, 255, 0.28);
+            transform: scale(1.06);
+        }
+
+        /* ESCENA FINAL EN NEGRO AL HACER CLICK EN LOS TRES PUNTITOS */
+        #escena-negra {
+            display: none;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 36px 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #escena-negra.activa {
+            display: flex;
+        }
+
+        .escena-negra-grid {
+            max-width: 920px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+            text-align: left;
+        }
+
+        .foto-animada {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 0 auto;
+            display: block;
+            animation: aparecerYFlotar 1.1s ease forwards, flotarSuave 4s ease-in-out 1.1s infinite;
+        }
+
+        @keyframes aparecerYFlotar {
+            0% {
+                opacity: 0;
+                transform: scale(0.86) translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes flotarSuave {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .bloque-final-lado {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .texto-final-negro {
+            white-space: pre-line;
+            color: #e9e9ef;
+            font-size: clamp(0.95rem, 3.8vw, 1.02rem);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .cierre-hora {
+            color: #b8b8c8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .gif-final {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .btn-volver {
+            align-self: flex-start;
+            background: transparent;
+            color: #b8b8c8;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-volver:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* MANTIENE LAS FOTOS A LOS COSTADOS EN CELULAR SIN APLASTAR EL TEXTO */
+        @media (max-width: 900px) {
+            .layout-fotos-texto {
+                grid-template-columns: 74px minmax(0, 1fr) 74px;
+                gap: 8px;
+                align-items: stretch;
+            }
+
+            .columna-fotos {
+                justify-content: space-between;
+                gap: 14px;
+            }
+
+            .foto-costado {
+                height: 130px;
+                border-radius: 8px;
+            }
+
+            .texto-pensamientos {
+                font-size: 0.9rem;
+                line-height: 1.6;
+                margin: 12px 0;
+            }
+
+            .gif-lado {
+                width: 135px;
+                height: 135px;
+            }
+
+            .gif-pequeno {
+                width: 82px;
+                height: 82px;
+            }
+
+            .escena-negra-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 22px;
+            }
+
+            .foto-animada {
+                max-width: 260px;
+            }
+
+            .bloque-final-lado {
+                align-items: center;
+            }
+
+            .texto-final-negro,
+            .cierre-hora {
+                text-align: center;
+            }
+
+            .btn-volver {
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pon tu archivo cancion.mp3 en la misma carpeta que este archivo -->
+    <audio id="audio" src="cancion.mp3" loop></audio>
+
+    <!-- PANTALLA BLANCA CON LA PREGUNTA TRAMPA -->
+    <div id="pantalla-pregunta">
+        <h2>¿Quién fue el coronel Leoncio Prado Gutiérrez?</h2>
+        <div class="opciones-pregunta">
+            <button class="btn-opcion" onclick="entrarYSonar()">67</button>
+            <button class="btn-opcion" onclick="entrarYSonar()">mi viejo</button>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div id="contenido-principal">
+        <!-- PARTE 1: INICIO -->
+        <div class="inicio">
+            <h1>ATÚN, ERES TÚ? XD</h1>
+            <p>Espero no te enojes y me digas haces webads XD. Mas bien, la musica de fondo es ENIGMATICA Y AMIG0S, estan unidos como un mix, uno tiene que terminar para que pueda comenzar el otro. Espero no me mandes a chupar yupi, te juro que todo esto lo hice con cariño oño xddd</p>
+
+            <div class="fila-musica">
+                <button id="btn-audio" class="btn-musica" onclick="reproducir()">▶ YUPISOTE DE MURILLO</button>
+                <img src="gato.gif" alt="gif" class="gif-lado">
+            </div>
+
+            <a href="#lo-que-pienso" class="bajar-link">Bajar ↓</a>
+        </div>
+
+        <!-- PARTE 2: LO QUE PIENSO (TEXTO AL MEDIO + 6 FOTOS A LOS COSTADOS + 3 GIFS) -->
+        <div id="lo-que-pienso" class="seccion-pensamientos">
+            <h2>Lo que pienso</h2>
+
+            <div class="layout-fotos-texto">
+                <!-- 3 FOTOS DEL COSTADO IZQUIERDO -->
+                <div class="columna-fotos">
+                    <img src="foto1.jpeg" alt="Foto 1" class="foto-costado">
+                    <img src="foto2.jpeg" alt="Foto 2" class="foto-costado">
+                    <img src="foto3.jpeg" alt="Foto 3" class="foto-costado">
+                </div>
+
+                <!-- TEXTO EN EL MEDIO + GIFS + BOTÓN DE TRES PUNTITOS -->
+                <div class="columna-centro">
+                    <!-- GIF #1 -->
+                    <img src="gif1.gif" alt="GIF 1" class="gif-pequeno">
+
+                    <div class="texto-pensamientos">
+                        <p>Es muy complicado decir todo lo que uno puede sentir. Pero mejor Go. En tan poco tiempo de ser más cercano contigo, me dí cuenta de lo mucho que me puedo sentir muy a bien a tu lado, risas, momentos XD, situaciones complejas que hemos podido tener pero algo que siempre tendré conmigo es que todo eso lo viví contigo.</p>
+
+                        <p>Desde ir a cochera a los 4 días de conocernos a ir a San Marcos a vender panes xD. Cada uno de estos momentos lo pase bien gracias a tí, tu crees que hubiera ido a vender panes hasta la 1 AM con otra persona?, nunca. Cómo digo, tu ya te volviste una persona especial en mi vida, todas tus virtudes que tienes fueron lo que me hicieron quererte más (enamorarme más), los que realmente te conocen sabrán que no eres tanto una persona introvertida, es cosa de ser más cercana a ti para que conozcan como eres, para que vean tu personalidad. Eres linda , eres de buen humor xD, te preocupas por tus amigos, estudias mucho, eres sensible y sobre todo una gran chica.</p>
+
+                        <p>Nunca me imaginé encontrar una persona así, eres todo lo que una persona puede querer. No sé si tú también viste algo en mí, porque sé que tú también me quieres. Siempre me pregunto, ¿Cómo ella ha permitido que yo viva todo esto con ella?, es algo raro por qué yo nunca viví algo igual, se podría decir que nunca me sentí tan querido por alguien.</p>
+
+                        <p>También quiero aprovechar para pedirte perdón por todas las cosas que hice, aún que siempre te digo perdón, nunca podré dejar de decírtelo. No quiero alejarme de ti, siento que ambos hemos conectado en muchos ámbitos de nuestras vidas, cada vez que hablamos veo lo parecido que podemos ser.</p>
+
+                        <p>No sé lo que nos puede esperar el futuro, lo único que si quiero es <button class="btn-puntitos" onclick="abrirEscenaNegra()" title="Continuar">...</button> (Presiona los 3 puntitos XD)</p>
+                    </div>
+
+                    <!-- GIF #2 Y GIF #3 -->
+                    <div class="fila-gifs-centro">
+                        <img src="gif2.gif" alt="GIF 2" class="gif-pequeno">
+                        <img src="gif3.gif" alt="GIF 3" class="gif-pequeno">
+                    </div>
+                </div>
+
+                <!-- 3 FOTOS DEL COSTADO DERECHO -->
+                <div class="columna-fotos">
+                    <img src="foto4.jpeg" alt="Foto 4" class="foto-costado">
+                    <img src="foto5.jpeg" alt="Foto 5" class="foto-costado">
+                    <img src="foto6.jpeg" alt="Foto 6" class="foto-costado">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESCENA FINAL EN NEGRO (AL HACER CLICK EN LOS TRES PUNTITOS) -->
+    <div id="escena-negra">
+        <div class="escena-negra-grid">
+            <!-- FOTO CON PEQUEÑA ANIMACIÓN -->
+            <img src="foto-final.jpeg" alt="Foto final" class="foto-animada">
+
+            <!-- TEXTO AL COSTADO + GIF -->
+            <div class="bloque-final-lado">
+                <p class="texto-final-negro">Que sepas lo mucho que te quiero y me encantas, en ti pude encontrar esa tranquilidad que necesito en mi cabeza, no importa si es que te veo unos minutos, o si es por chat a distancia, con tan solo saber que eres tu, me da esa tranquilidad conmigo mismo. Gracias por estar a mi lado, por hacerme sentir especial. TE QUIEROOO DEMASIADO.</p>
+                <p class="cierre-hora">Siendo las 23:42 de 10/12/26, doy por terminado la pagina, espero te haya gustado xdxdxdxd</p>
+                <img src="gif-final.gif" alt="GIF final" class="gif-final">
+                <button class="btn-volver" onclick="cerrarEscenaNegra()">← Volver</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('audio');
+        const btnAudio = document.getElementById('btn-audio');
+        const pantallaPregunta = document.getElementById('pantalla-pregunta');
+        const escenaNegra = document.getElementById('escena-negra');
+
+        function entrarYSonar() {
+            pantallaPregunta.style.display = 'none';
+            audio.play();
+            btnAudio.textContent = '❚❚ Pausar';
+        }
+
+        function reproducir() {
+            if (audio.paused) {
+                audio.play();
+                btnAudio.textContent = '❚❚ Pausar';
+            } else {
+                audio.pause();
+                btnAudio.textContent = '▶ YUPISOTE DE MURILLO';
+            }
+        }
+
+        function abrirEscenaNegra() {
+            document.body.classList.add('modo-negro');
+            escenaNegra.classList.add('activa');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function cerrarEscenaNegra() {
+            escenaNegra.classList.remove('activa');
+            document.body.classList.remove('modo-negro');
+        }
+    </script>
+
+</body>
+</html>
